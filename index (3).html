@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>名古屋喵・冬日小旅行 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFCF6; --ink:#3E3A39;
+  --coral:#F2A497; --yellow:#F6D27A; --water:#A8D3E6; --green:#B9DAA5;
+  --coral-l:#FBE3DE; --yellow-l:#FCF0CF; --water-l:#E1F0F7; --green-l:#E6F1DE;
+  --line:3px solid var(--ink); --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"Huninn",system-ui,"PingFang TC","Noto Sans TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+section{padding:28px 0 8px}
+h2{font-size:1.35rem;font-weight:400;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+h2 .dot{width:16px;height:16px;border:var(--line);border-radius:50%;background:var(--yellow);flex:none}
+.card{background:#fff;border:var(--line);border-radius:var(--r);padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--paper);border-bottom:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px;height:58px}
+.logo{display:flex;align-items:center;gap:6px;font-size:1.05rem;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.navlinks{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{flex:none;text-decoration:none;color:var(--ink);font-size:.8rem;padding:3px 8px;border:2px solid var(--ink);border-radius:999px;background:#fff}
+.navlinks a:active{background:var(--yellow)}
+main{padding-top:58px}
+
+/* hero */
+.hero{padding-top:18px}
+.scene{border:var(--line);border-radius:28px;overflow:hidden;background:var(--water-l)}
+.scene svg{display:block;width:100%;height:auto}
+.hero h1{font-weight:400;font-size:1.9rem;line-height:1.3;margin:18px 0 4px;text-align:center}
+.hero h1 span{background:var(--yellow);padding:0 8px;border-radius:10px}
+.sub{text-align:center;font-size:.95rem}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.count div{background:#fff;border:var(--line);border-radius:18px;text-align:center;padding:8px 0 6px}
+.count div:nth-child(1){background:var(--coral-l)}
+.count b{display:block;font-weight:400;font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.count small{font-size:.78rem}
+.countnote{text-align:center;font-size:.82rem;margin-top:8px}
+
+/* flights */
+.flights{display:grid;gap:14px}
+.flight{position:relative}
+.flight .badge{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:.85rem;background:var(--coral)}
+.flight.back .badge{background:var(--water)}
+.fno{float:right;font-size:1.3rem}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:12px 0 8px;clear:both}
+.route .code{font-size:2rem;line-height:1}
+.route .pl{font-size:.78rem}
+.route .t{font-size:1.05rem}
+.route .r{text-align:right}
+.route svg{width:64px;height:30px}
+.finfo{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:0 9px;background:var(--paper)}
+.tip{margin-top:10px;font-size:.84rem;background:var(--yellow-l);border:2px dashed var(--ink);border-radius:14px;padding:8px 10px}
+
+/* days */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:start;border:var(--line);border-radius:18px;background:#fff;padding:6px 10px 4px;text-align:center;min-width:72px;transition:transform .2s}
+.tab svg{width:30px;height:30px;display:block;margin:0 auto 2px}
+.tab b{display:block;font-weight:400;font-size:1rem;line-height:1.2}
+.tab small{font-size:.72rem}
+.tab[aria-selected="true"]{background:var(--yellow);transform:translateY(-3px)}
+.daypanel{margin-top:4px}
+.dayhead{display:flex;gap:12px;align-items:center}
+.dayhead .ill{flex:none;width:76px;height:76px;border:var(--line);border-radius:20px;background:var(--water-l);display:grid;place-items:center}
+.dayhead .ill svg{width:60px;height:60px}
+.dayhead h3{font-weight:400;font-size:1.25rem;line-height:1.3}
+.dayhead p{font-size:.85rem}
+.timeline{list-style:none;margin:18px 0 0;position:relative;padding-left:26px}
+.timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:3px dashed var(--ink)}
+.timeline li{position:relative;margin-bottom:14px}
+.timeline li:before{content:"";position:absolute;left:-25px;top:6px;width:16px;height:16px;border:var(--line);border-radius:50%;background:#fff}
+.timeline li.must:before{background:var(--coral)}
+.ti{background:#fff;border:var(--line);border-radius:18px;padding:10px 12px}
+.must .ti{background:var(--coral-l)}
+.ti .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ti time{font-size:.95rem;font-variant-numeric:tabular-nums;border-bottom:3px solid var(--yellow)}
+.ti h4{font-weight:400;font-size:1.05rem;margin-top:2px}
+.ti p{font-size:.84rem}
+.tag{font-size:.72rem;border:2px solid var(--ink);border-radius:8px;padding:0 6px;line-height:1.5}
+.tag.plane{background:var(--coral)} .tag.train{background:var(--water)} .tag.bus{background:var(--yellow)}
+.tag.walk{background:var(--green)}
+.meal{font-size:.72rem;border:2px solid var(--ink);border-radius:999px;padding:0 8px;line-height:1.5;background:var(--yellow-l)}
+.has-meal .ti{background:var(--yellow-l)} .tag.metro{background:#fff}
+.mustb{font-size:.72rem;background:var(--ink);color:var(--paper);border-radius:8px;padding:0 7px;line-height:1.7;margin-left:auto}
+.daynote{margin-top:4px;font-size:.84rem;background:var(--green-l);border:2px dashed var(--ink);border-radius:14px;padding:8px 10px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+
+/* review */
+.review{display:grid;gap:12px}
+.rv{display:flex;gap:10px;align-items:flex-start}
+.rv .lv{flex:none;width:34px;height:34px;border:var(--line);border-radius:12px;display:grid;place-items:center;font-size:.9rem}
+.lv.ok{background:var(--green)} .lv.warn{background:var(--yellow)} .lv.no{background:var(--coral)}
+.rv h4{font-weight:400;font-size:1rem}
+.rv p{font-size:.84rem}
+
+/* checklist */
+.checks{list-style:none;display:block}
+.checkcard{padding:4px 14px}
+.checks label{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;border-bottom:2px dashed #e4ddd2}
+.checks li:last-child label{border-bottom:0}
+.checks input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border:var(--line);border-radius:8px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.checks input:checked{background:var(--green)}
+.checks input:checked:after{content:"";width:7px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks input:checked + span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
+.checks small{display:block;font-size:.72rem;opacity:.7}
+.progress{height:16px;border:var(--line);border-radius:999px;background:#fff;overflow:hidden;margin-bottom:12px}
+.progress i{display:block;height:100%;background:var(--green);border-right:3px solid var(--ink);width:0;transition:width .35s}
+.progress.zero i{border-right:0}
+
+/* hotel */
+.hotel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem;margin:10px 0}
+.hotel dt{opacity:.75}
+.hotel [contenteditable]{border-bottom:2px dashed var(--ink);outline:none;min-width:60px;display:inline-block}
+.hotel [contenteditable]:focus{background:var(--yellow-l)}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--water);border:var(--line);border-radius:999px;padding:6px 16px;font-size:.95rem}
+.btn:active{transform:translateY(2px)}
+.costt{width:100%;border-collapse:collapse;font-size:.82rem}
+.costt th,.costt td{border-bottom:2px dashed var(--ink);padding:6px 4px;text-align:left;vertical-align:top}
+.costt th{font-weight:400;background:var(--yellow-l)}
+.costt td:last-child,.costt th:last-child{text-align:right;white-space:nowrap}
+.costt .tot td{font-size:.95rem;border-bottom:0;background:var(--green-l)}
+footer{text-align:center;font-size:.8rem;padding:30px 0 40px}
+
+/* animation */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(440px)}}
+@keyframes fly{0%{transform:translate(-90px,10px)}100%{transform:translate(430px,-14px)}}
+@keyframes snow{from{transform:translateY(-20px)}to{transform:translateY(250px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes chug{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes boing{0%{transform:translateY(18px) scale(.97);opacity:0}55%{transform:translateY(-8px) scale(1.01);opacity:1}75%{transform:translateY(3px)}100%{transform:translateY(0)}}
+.a-cloud{animation:drift linear infinite}
+.a-plane{animation:fly 14s linear infinite}
+.a-snow{animation:snow linear infinite}
+.a-shachi{transform-box:fill-box;transform-origin:50% 100%;animation:wiggle 2.4s ease-in-out infinite}
+.a-train{animation:chug .5s ease-in-out infinite}
+.a-cat{animation:bob 3s ease-in-out infinite}
+.a-eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.a-bob{animation:bob 3.2s ease-in-out infinite}
+.bounce{animation:boing .55s cubic-bezier(.3,1.4,.5,1) both}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .a-snow{display:none}
+}
+@media (min-width:640px){
+  .flights{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:2.3rem}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="主選單">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="回到首頁">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 L10 4 L17 10 L23 10 L30 4 L32 14 Q36 22 32 30 Q26 36 20 36 Q14 36 8 30 Q4 22 8 14Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><circle cx="15" cy="21" r="2" fill="#3E3A39"/><circle cx="25" cy="21" r="2" fill="#3E3A39"/><path d="M18 26 Q20 28 22 26" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/></svg>
+      名古屋喵
+    </a>
+    <div class="navlinks">
+      <a href="#flight">航班</a>
+      <a href="#days">行程</a>
+      <a href="#todo">清單</a>
+      <a href="#hotel">住宿</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+
+<!-- HERO -->
+<section class="hero" aria-label="首頁">
+  <div class="scene">
+  <svg viewBox="0 0 360 240" role="img" aria-label="插圖：雪山下的名古屋城、合掌屋、特急列車與飛機">
+    <rect width="360" height="240" fill="#E1F0F7"/>
+    <circle cx="300" cy="44" r="20" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+    <!-- clouds -->
+    <g class="a-cloud" style="animation-duration:38s">
+      <path d="M20 50 q0-14 14-14 q6-10 18-6 q12-2 14 10 q10 2 8 10 z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g class="a-cloud" style="animation-duration:52s;animation-delay:-26s">
+      <path d="M10 84 q0-10 10-10 q5-8 14-4 q9-1 10 8 q7 1 6 6 z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <!-- plane -->
+    <g class="a-plane">
+      <g transform="translate(0,30)">
+        <path d="M6 14 Q4 8 12 8 L52 8 Q62 9 64 14 Q62 19 52 19 L12 19 Q6 19 6 14Z" fill="#fff" stroke="#3E3A39" stroke-width="3"/>
+        <path d="M12 8 L6 -2 L14 -2 L22 8Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 14 L24 26 L32 26 L42 14Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="50" cy="12" r="1.8" fill="#3E3A39"/><circle cx="44" cy="12" r="1.8" fill="#3E3A39"/><circle cx="38" cy="12" r="1.8" fill="#3E3A39"/>
+      </g>
+    </g>
+    <!-- mountains -->
+    <path d="M-4 160 L70 78 L120 130 L170 70 L250 150 L300 96 L364 160 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M70 78 L56 94 L64 92 L72 98 L80 90 L86 96Z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M170 70 L152 90 L162 88 L170 95 L178 87 L188 90Z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M300 96 L286 112 L294 110 L301 116 L308 109 L314 112Z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <!-- ground -->
+    <path d="M-4 168 Q90 152 180 164 T364 160 L364 244 L-4 244Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+    <!-- gassho house -->
+    <g transform="translate(26,108)">
+      <rect x="8" y="44" width="48" height="26" fill="#FBE3DE" stroke="#3E3A39" stroke-width="3"/>
+      <path d="M32 0 L64 48 L0 48Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 0 L48 24 Q40 20 32 26 Q24 20 16 24Z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="26" y="30" width="12" height="10" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+      <rect x="18" y="54" width="10" height="9" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5"/>
+      <rect x="36" y="54" width="10" height="16" fill="#fff" stroke="#3E3A39" stroke-width="2.5"/>
+    </g>
+    <!-- castle -->
+    <g transform="translate(140,70)">
+      <path d="M-4 104 L8 82 L96 82 L108 104Z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="14" y="62" width="76" height="22" fill="#fff" stroke="#3E3A39" stroke-width="3"/>
+      <path d="M4 66 Q52 52 100 66 L90 56 L14 56Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="24" y="38" width="56" height="20" fill="#fff" stroke="#3E3A39" stroke-width="3"/>
+      <path d="M14 42 Q52 30 90 42 L80 32 L24 32Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="34" y="16" width="36" height="18" fill="#fff" stroke="#3E3A39" stroke-width="3"/>
+      <path d="M26 20 Q52 8 78 20 L68 10 L36 10Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="44" y="20" width="6" height="8" fill="#3E3A39"/><rect x="56" y="20" width="6" height="8" fill="#3E3A39"/>
+      <rect x="34" y="44" width="7" height="8" fill="#3E3A39"/><rect x="49" y="44" width="7" height="8" fill="#3E3A39"/><rect x="64" y="44" width="7" height="8" fill="#3E3A39"/>
+      <path d="M46 84 L46 104 L58 104 L58 84 Q52 78 46 84Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+      <!-- golden shachihoko -->
+      <g class="a-shachi"><path d="M34 10 Q30 2 34 -4 Q36 2 40 4 Q38 8 40 10Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></g>
+      <g class="a-shachi" style="animation-delay:-1.2s"><path d="M70 10 Q74 2 70 -4 Q68 2 64 4 Q66 8 64 10Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></g>
+    </g>
+    <!-- onsen -->
+    <g transform="translate(262,138)">
+      <g class="a-bob">
+        <path d="M0 20 Q26 12 52 20 L48 38 L4 38Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M15 12 Q11 7 15 2 M26 10 Q22 5 26 0 M37 12 Q33 7 37 2" fill="none" stroke="#F2A497" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- train -->
+    <path d="M-4 218 L364 218" stroke="#3E3A39" stroke-width="3"/>
+    <path d="M-4 226 L364 226" stroke="#3E3A39" stroke-width="2" stroke-dasharray="6 8"/>
+    <g transform="translate(150,186)"><g class="a-train">
+      <path d="M0 4 L100 4 Q128 4 132 26 L132 30 L0 30Z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="0" y="22" width="132" height="6" fill="#F2A497"/>
+      <path d="M0 30 L132 30" stroke="#3E3A39" stroke-width="3"/>
+      <rect x="10" y="10" width="16" height="9" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+      <rect x="34" y="10" width="16" height="9" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+      <rect x="58" y="10" width="16" height="9" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+      <path d="M104 10 Q120 10 124 20 L104 20Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="22" cy="31" r="5" fill="#3E3A39"/><circle cx="110" cy="31" r="5" fill="#3E3A39"/>
+    </g></g>
+    <!-- cat -->
+    <g transform="translate(96,176)"><g class="a-cat">
+      <path d="M4 14 L6 2 L13 9 L21 9 L28 2 L30 14 Q34 26 26 32 Q17 36 8 32 Q0 26 4 14Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <g class="a-eye"><circle cx="12" cy="19" r="2" fill="#3E3A39"/></g>
+      <g class="a-eye"><circle cx="22" cy="19" r="2" fill="#3E3A39"/></g>
+      <ellipse cx="8" cy="24" rx="2.5" ry="1.5" fill="#F2A497"/><ellipse cx="26" cy="24" rx="2.5" ry="1.5" fill="#F2A497"/>
+      <path d="M15 24 Q17 26 19 24" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/>
+    </g></g>
+    <!-- snow -->
+    <g fill="#fff" stroke="#3E3A39" stroke-width="1.5">
+      <circle class="a-snow" cx="40" cy="0" r="3" style="animation-duration:9s"/>
+      <circle class="a-snow" cx="110" cy="0" r="2.5" style="animation-duration:11s;animation-delay:-4s"/>
+      <circle class="a-snow" cx="200" cy="0" r="3" style="animation-duration:10s;animation-delay:-7s"/>
+      <circle class="a-snow" cx="250" cy="0" r="2.5" style="animation-duration:12s;animation-delay:-2s"/>
+      <circle class="a-snow" cx="330" cy="0" r="3" style="animation-duration:9.5s;animation-delay:-5s"/>
+      <circle class="a-snow" cx="80" cy="0" r="2" style="animation-duration:13s;animation-delay:-9s"/>
+      <circle class="a-snow" cx="280" cy="0" r="2" style="animation-duration:10.5s;animation-delay:-1s"/>
+    </g>
+  </svg>
+  </div>
+  <h1>名古屋喵<br><span>冬日小旅行</span></h1>
+  <p class="sub">2027.1.19（二）– 1.24（日）・5 晚<br>名古屋・白川鄉・長島溫泉・犬山</p>
+  <div class="count" role="timer" aria-live="off" aria-label="出發倒數">
+    <div><b id="cd-d">--</b><small>天</small></div>
+    <div><b id="cd-h">--</b><small>時</small></div>
+    <div><b id="cd-m">--</b><small>分</small></div>
+    <div><b id="cd-s">--</b><small>秒</small></div>
+  </div>
+  <p class="countnote" id="cd-note">距離 IT206 起飛（台灣時間 1/19 08:45）</p>
+</section>
+
+<!-- FLIGHTS -->
+<section id="flight">
+  <h2><i class="dot"></i>航班資訊</h2>
+  <div class="flights">
+    <article class="card flight">
+      <span class="badge">去程</span><span class="fno">IT206</span>
+      <div class="route">
+        <div><div class="code">TPE</div><div class="pl">桃園 第一航廈</div><div class="t">1/19 08:45</div></div>
+        <svg viewBox="0 0 64 30" aria-hidden="true"><path d="M2 22 Q32 -2 62 22" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M26 6 L40 10 L46 6 L48 8 L44 12 L46 18 L42 16 L36 18Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg>
+        <div class="r"><div class="code">NGO</div><div class="pl">中部 第二航廈</div><div class="t">12:25</div></div>
+      </div>
+      <div class="finfo"><span class="pill">台灣虎航 tigersmart</span><span class="pill">托運 20kg ×2</span><span class="pill">時間皆為當地時間</span></div>
+    </article>
+    <article class="card flight back">
+      <span class="badge">回程</span><span class="fno">IT207</span>
+      <div class="route">
+        <div><div class="code">NGO</div><div class="pl">中部 第二航廈</div><div class="t">1/24 19:40</div></div>
+        <svg viewBox="0 0 64 30" aria-hidden="true"><path d="M2 22 Q32 -2 62 22" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M26 6 L40 10 L46 6 L48 8 L44 12 L46 18 L42 16 L36 18Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg>
+        <div class="r"><div class="code">TPE</div><div class="pl">桃園 第一航廈</div><div class="t">22:15</div></div>
+      </div>
+      <div class="finfo"><span class="pill">旅客 2 位</span><span class="pill">托運 20kg ×2</span><span class="pill">總計 TWD 20,540</span></div>
+    </article>
+  </div>
+  <p class="tip">✦ 中部機場第二航廈是廉航專用、離鐵道站比較遠，回程最晚 17:30 到航廈比較安心。伴手禮買多了記得先秤行李。</p>
+</section>
+
+<!-- DAYS -->
+<section id="days">
+  <h2><i class="dot" style="background:var(--coral)"></i>每日行程</h2>
+  <div class="legend" aria-label="交通標籤說明">
+    <span class="tag plane">飛機</span><span class="tag train">鐵道</span><span class="tag bus">巴士</span><span class="tag metro">地鐵</span><span class="tag walk">步行</span><span class="meal">餐</span><span class="mustb" style="margin-left:0">必去</span>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="daypanel" id="panel" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<!-- TODO -->
+<section id="todo">
+  <h2><i class="dot" style="background:var(--green)"></i>出發前待辦</h2>
+  <div class="progress zero" aria-hidden="true"><i id="bar"></i></div>
+  <p id="progtext" style="font-size:.85rem;margin:-6px 0 10px">完成 0 / 0</p>
+  <div class="card checkcard"><ul class="checks" id="checks"></ul></div>
+</section>
+
+<!-- HOTEL -->
+<section id="hotel">
+  <h2><i class="dot" style="background:var(--coral)"></i>住宿資訊</h2>
+  <div class="card hotel">
+    <svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true" class="a-bob">
+      <rect x="20" y="16" width="80" height="40" rx="6" fill="#FBE3DE" stroke="#3E3A39" stroke-width="3"/>
+      <path d="M14 18 L60 2 L106 18Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="30" y="26" width="12" height="10" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><rect x="78" y="26" width="12" height="10" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+      <rect x="52" y="34" width="16" height="22" rx="3" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5"/>
+      <path d="M48 48 L46 40 L51 44 M72 48 L74 40 L69 44" stroke="#3E3A39" stroke-width="2" fill="none"/>
+    </svg>
+    <dl>
+      <dt>飯店</dt><dd><span contenteditable="true" data-key="hname3" aria-label="飯店名稱（可編輯）">名古屋榮弗爾札飯店（Hotel Forza Nagoya Sakae）</span></dd>
+      <dt>地址</dt><dd><span contenteditable="true" data-key="haddr3" aria-label="飯店地址（可編輯）">〒460-0008 愛知縣名古屋市中區榮 3-17-25（矢場町站 5/6 號出口步行約 5 分）</span></dd>
+      <dt>電話</dt><dd><a href="tel:+81522381588" style="color:inherit">+81 52-238-1588</a></dd>
+      <dt>官網</dt><dd><a href="https://www.hotelforza.jp" target="_blank" rel="noopener" style="color:inherit">www.hotelforza.jp</a></dd>
+      <dt>入住</dt><dd>2027/1/19（二）14:00 起</dd>
+      <dt>退房</dt><dd>2027/1/24（日）11:00 前・共 5 晚</dd>
+      <dt>訂房編號</dt><dd><span contenteditable="true" data-key="hcode" aria-label="訂房編號（可編輯）">—</span></dd>
+    </dl>
+    <a class="btn" href="https://maps.app.goo.gl/ip9KRFzKAbjU9hh9A" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 19 Q3 11 3 7.5 A7 7 0 0 1 17 7.5 Q17 11 10 19Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/><circle cx="10" cy="7.5" r="2.5" fill="#fff" stroke="#3E3A39" stroke-width="2"/></svg>
+      打開「名古屋喵」地圖
+    </a>
+    <p class="tip">✦ 去名古屋站：矢場町→名城線→榮→東山線→名古屋，約 15–20 分。回機場：矢場町→名城線→金山→名鐵，約 40–45 分。綠洲 21、未來塔、大須、松坂屋都走路可到。</p>
+  </div>
+</section>
+
+<footer>名古屋喵 ・ 交通時刻請在出發前再確認一次 ・ 祝旅途愉快</footer>
+</div>
+</main>
+
+<script>
+/* ---------- countdown ---------- */
+(function(){
+  var target = new Date("2027-01-19T08:45:00+08:00").getTime();
+  var d=document.getElementById("cd-d"),h=document.getElementById("cd-h"),m=document.getElementById("cd-m"),s=document.getElementById("cd-s"),note=document.getElementById("cd-note");
+  function pad(n){return n<10?"0"+n:""+n}
+  function tick(){
+    var diff = target - Date.now();
+    if(diff<=0){d.textContent=h.textContent=m.textContent=s.textContent="0";note.textContent="出發囉！旅途愉快 ✈";return}
+    d.textContent=Math.floor(diff/864e5);
+    h.textContent=pad(Math.floor(diff/36e5)%24);
+    m.textContent=pad(Math.floor(diff/6e4)%60);
+    s.textContent=pad(Math.floor(diff/1e3)%60);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ---------- storage helpers ---------- */
+function load(k,def){try{var v=localStorage.getItem(k);return v===null?def:JSON.parse(v)}catch(e){return def}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* ---------- icons ---------- */
+var S='stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"';
+var ICON={
+  plane:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22 Q3 17 9 17 L30 17 Q37 18 38 22 Q37 26 30 26 L9 26 Q4 26 4 22Z" fill="#fff" '+S+'/><path d="M9 17 L5 9 L11 9 L16 17Z" fill="#F2A497" '+S+'/><path d="M20 22 L15 32 L21 32 L28 22Z" fill="#A8D3E6" '+S+'/></svg>',
+  house:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="24" width="22" height="12" fill="#FBE3DE" '+S+'/><path d="M20 4 L36 26 L4 26Z" fill="#F6D27A" '+S+'/><path d="M20 4 L27 14 Q23 12 20 15 Q17 12 13 14Z" fill="#fff" '+S+'/></svg>',
+  train:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 12 L26 12 Q36 12 37 26 L3 26Z" fill="#fff" '+S+'/><rect x="3" y="21" width="34" height="4" fill="#F2A497"/><rect x="7" y="15" width="7" height="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/><rect x="17" y="15" width="7" height="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/><circle cx="10" cy="29" r="3" fill="#3E3A39"/><circle cx="30" cy="29" r="3" fill="#3E3A39"/></svg>',
+  lego:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="32" height="18" rx="3" fill="#F6D27A" '+S+'/><rect x="8" y="9" width="9" height="7" rx="2" fill="#F6D27A" '+S+'/><rect x="23" y="9" width="9" height="7" rx="2" fill="#F6D27A" '+S+'/></svg>',
+  castle:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="26" width="24" height="10" fill="#fff" '+S+'/><path d="M3 28 L37 28 L32 21 L8 21Z" fill="#B9DAA5" '+S+'/><rect x="12" y="13" width="16" height="9" fill="#fff" '+S+'/><path d="M7 15 L33 15 L28 8 L12 8Z" fill="#B9DAA5" '+S+'/><path d="M12 8 Q10 3 13 1 Q14 4 16 5Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/></svg>',
+  monkey:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 30 Q20 22 38 30 L38 38 L2 38Z" fill="#A8D3E6" '+S+'/><circle cx="8" cy="17" r="4" fill="#F2A497" '+S+'/><circle cx="32" cy="17" r="4" fill="#F2A497" '+S+'/><circle cx="20" cy="18" r="12" fill="#F6D27A" '+S+'/><path d="M13 22 Q13 14 20 14 Q27 14 27 22 Q27 28 20 28 Q13 28 13 22Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/><circle cx="17" cy="20" r="1.6" fill="#3E3A39"/><circle cx="23" cy="20" r="1.6" fill="#3E3A39"/><path d="M10 8 Q14 4 18 7 Q22 3 26 7 Q30 4 31 9" fill="#fff" stroke="#3E3A39" stroke-width="2"/></svg>',
+  onsen:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26 Q20 20 36 26 L34 36 L6 36Z" fill="#A8D3E6" '+S+'/><path d="M13 18 Q10 14 13 10 Q16 6 13 2 M20 18 Q17 14 20 10 Q23 6 20 2 M27 18 Q24 14 27 10 Q30 6 27 2" fill="none" stroke="#F2A497" stroke-width="3" stroke-linecap="round"/></svg>',
+  torii:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 8 Q20 4 37 8 L35 13 L5 13Z" fill="#F2A497" '+S+'/><rect x="7" y="17" width="26" height="4" fill="#F2A497" '+S+'/><rect x="10" y="13" width="4" height="24" fill="#F2A497" '+S+'/><rect x="26" y="13" width="4" height="24" fill="#F2A497" '+S+'/></svg>',
+  bag:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 14 L33 14 L35 36 L5 36Z" fill="#F2A497" '+S+'/><path d="M14 14 Q14 5 20 5 Q26 5 26 14" fill="none" '+S+'/><path d="M15 23 Q20 27 25 23" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/></svg>'
+};
+var TAG={plane:"飛機",train:"鐵道",bus:"巴士",metro:"地鐵",walk:"步行"};
+
+/* ---------- itinerary data ---------- */
+var DAYS=[
+ {d:"1/19",w:"二",icon:"plane",title:"抵達日・機場＋常滑居酒屋",sum:"中午落地逛機場，傍晚到常滑吃手羽先，從金山轉地鐵回榮的飯店。",
+  items:[
+   {t:"06:45",h:"桃園機場早餐",p:"報到後在管制區吃，或預購機上餐。",tag:["walk"],meal:"早餐"},
+   {t:"08:45",h:"桃園 T1 起飛",p:"",tag:["plane"]},
+   {t:"12:25",h:"抵達中部國際機場 T2",p:"入境、領行李約 40–60 分。",tag:["plane","walk"]},
+   {t:"13:30",h:"機場輕食",p:"天むす、きしめん吃小份量，留胃給晚上。",tag:["walk"],meal:"午餐"},
+   {t:"14:15",h:"中部國際機場：Flight of Dreams",p:"免費看波音 787 初號機，飛行公園約 10:00–17:00。",tag:["walk"],must:1},
+   {t:"16:30",h:"名鐵 → 常滑站",p:"一站約 5 分（搭特急或普通車，μSKY 不一定停）。",tag:["train"]},
+   {t:"17:00",h:"あうん屋 常滑北店",p:"常滑站步行約 5 分，招牌手羽先。要訂位，告知有行李箱。",tag:["walk"],must:1,meal:"晚餐"},
+   {t:"19:00",h:"名鐵 常滑 → 金山 → 地鐵名城線 → 矢場町",p:"不用繞到名古屋站，約 45 分。",tag:["train","metro"]},
+   {t:"20:00",h:"入住 弗爾札飯店 名古屋榮",p:"矢場町站 5/6 號出口步行約 5 分，今晚早點休息。",tag:["walk"]}
+  ],note:"飯店在榮（矢場町），之後每天早上去名古屋站要抓 15–20 分鐘地鐵時間。"},
+ {d:"1/20",w:"三",icon:"house",title:"白川鄉合掌村一日",sum:"平日人少；大雪停駛的話跟 1/23 對調。",
+  items:[
+   {t:"06:30",h:"飯店早餐或便利商店",p:"出發太早，地圖上的早餐店都還沒開。",tag:["walk"],meal:"早餐"},
+   {t:"06:55",h:"矢場町 → 榮 → 名古屋（地鐵）",p:"名城線轉東山線，約 20 分。",tag:["metro"]},
+   {t:"07:50",h:"名鐵巴士中心 → 白川鄉",p:"約 2 小時 40 分到 3 小時，全車指定座，要提前一個月訂。",tag:["bus"]},
+   {t:"10:40",h:"白川鄉合掌造聚落",p:"雪中的合掌屋群，穿防滑靴。",tag:["walk"],must:1},
+   {t:"11:15",h:"荻町城跡展望台",p:"經典俯瞰角度，接駁巴士或爬坡 20 分。",tag:["bus","walk"],must:1},
+   {t:"12:00",h:"お食事処いろり",p:"巴士總站旁的合掌屋食堂，朴葉味噌燒定食。（地圖上沒有白川鄉的餐廳，這家是補的）",tag:["walk"],meal:"午餐"},
+   {t:"13:00",h:"和田家・明善寺",p:"進合掌屋內部參觀。",tag:["walk"]},
+   {t:"14:15",h:"回程巴士 → 名古屋",p:"約 17:15 抵達名鐵巴士中心。",tag:["bus"]},
+   {t:"17:45",h:"飛驒牛一頭家 馬喰一代 名古屋WEST",p:"名古屋站步行約 5 分，吃飛驒牛燒肉，正好呼應白川鄉（飛驒）這天。11:30–24:00，建議訂位。",tag:["walk"],must:1,meal:"晚餐"},
+   {t:"19:30",h:"地鐵回榮",p:"",tag:["metro"]}
+  ],note:"白川鄉 2027 點燈日都碰不到（1/24 是回程日）。"},
+ {d:"1/21",w:"四",icon:"onsen",title:"長島：Outlet＋溫泉＋なばなの里點燈",sum:"睡到 9 點，搭 11:00 巴士，下午逛街泡湯，晚上看點燈。",
+  items:[
+   {t:"09:00",h:"起床",p:"",tag:["walk"]},
+   {t:"09:45",h:"矢場町 → 名古屋（地鐵）",p:"",tag:["metro"]},
+   {t:"10:05",h:"つばめパン&Milk 名駅店",p:"早餐時段到 11:00，小倉吐司配咖啡。名駅 4 丁目，走到巴士中心很近。",tag:["walk"],meal:"早餐"},
+   {t:"11:00",h:"名鐵巴士中心 → 長島溫泉",p:"平日班次，11:55 到。單程 1,400 日圓。",tag:["bus"]},
+   {t:"12:00",h:"Outlet 美食街 JAZZ Dining",p:"先吃午餐再逛。",tag:["walk"],meal:"午餐"},
+   {t:"12:45",h:"三井 Outlet ジャズドリーム長島",p:"逛到 15:00。",tag:["walk"],must:1},
+   {t:"15:00",h:"長島溫泉 湯あみの島",p:"大人 2,500 日圓，15:00 後入館有折扣。大露天風呂。",tag:["walk"],must:1},
+   {t:"17:00",h:"巴士 長島溫泉 → なばなの里",p:"往名古屋方向的巴士會停なばなの里，約 15 分。",tag:["bus"]},
+   {t:"17:15",h:"なばなの里 點燈",p:"17:00 左右點燈。入村 3,000 日圓（便利商店預購），含 1,000 日圓金券。",tag:["walk"],must:1},
+   {t:"18:15",h:"なばなの里園內餐廳",p:"用入村附的金券吃晚餐。",tag:["walk"],meal:"晚餐"},
+   {t:"19:15",h:"なばなの里 → 名鐵巴士中心",p:"19:55 到名古屋，再搭地鐵回矢場町。末班時間出發前要查。",tag:["bus","metro"]}
+  ],note:"想多逛 outlet 的話，可以改搭 10:40 的巴士（11:35 到）。なばなの里 1/6、1/7 休園，1/21 有開。"},
+ {d:"1/22",w:"五",icon:"castle",title:"円頓寺・名古屋城・白壁・榮夜景",sum:"睡到 9 點，從西走到東的城市散步日。",
+  items:[
+   {t:"09:00",h:"起床",p:"",tag:["walk"]},
+   {t:"09:45",h:"咖啡店 KAKO 柳橋店",p:"週四公休、週五有開。小倉吐司早餐。",tag:["metro","walk"],must:1,meal:"早餐"},
+   {t:"10:30",h:"円頓寺商店街・四間道",p:"從 KAKO 走過去約 10 分，老商店街和倉庫老街。",tag:["walk"]},
+   {t:"11:00",h:"創作料理 アランチャ Arancia",p:"Hot Pepper 線上訂 11:00。午餐預約超過 11:05 沒到會被取消，要準時。",tag:["walk"],must:1,meal:"午餐"},
+   {t:"12:30",h:"名古屋城・本丸御殿",p:"從那古野走約 15 分。大人 500 日圓，本丸御殿 16:00 前入場；天守閣目前不開放。",tag:["walk"],must:1},
+   {t:"15:00",h:"白壁老街",p:"從名古屋城往東走，散步到晚餐。",tag:["walk"]},
+   {t:"17:00",h:"炭燒うな富士 白壁別邸",p:"一休或 KKday 線上訂位（KKday 有中文）。",tag:["walk"],must:1,meal:"晚餐"},
+   {t:"18:45",h:"綠洲 21＋中部電力 MIRAI TOWER",p:"展望台大人 1,300 日圓，平日 20:40 前入場。",tag:["metro","walk"],must:1}
+  ],note:"這天幾乎都用走的，穿好走的鞋。"},
+ {d:"1/23",w:"六",icon:"torii",title:"田縣神社＋犬山城下町＋榮・矢場町",sum:"往北搭名鐵小牧線，順路停田縣神社再到犬山；下午回飯店附近逛街吃鰻魚。",
+  items:[
+   {t:"07:15",h:"飯店早餐或便利商店",p:"",tag:["walk"],meal:"早餐"},
+   {t:"07:45",h:"矢場町 → 平安通 → 名鐵小牧線 → 田県神社前",p:"在平安通轉上飯田線／名鐵小牧線，約 45 分。",tag:["metro","train"]},
+   {t:"08:30",h:"田縣神社",p:"求姻緣、子孫繁榮的神社，田県神社前站步行 5 分。境內自由參觀，御守 9:00 起。",tag:["walk"],must:1},
+   {t:"09:15",h:"名鐵小牧線 → 犬山",p:"同一條線繼續往北。",tag:["train"]},
+   {t:"09:45",h:"犬山城",p:"週六中午後最擠，一早先登頂。樓梯很陡。",tag:["walk"],must:1},
+   {t:"10:45",h:"三光稻荷神社",p:"就在城下，愛心繪馬很好拍。",tag:["walk"]},
+   {t:"11:15",h:"犬山城下町＋山田五平餅店",p:"山田五平餅 11:00 開（週一休），糰子形五平餅；再沿路吃串燒小吃當午餐。",tag:["walk"],must:1,meal:"午餐"},
+   {t:"13:00",h:"名鐵 犬山 → 名古屋 → 地鐵回矢場町",p:"約 1 小時。",tag:["train","metro"]},
+   {t:"14:30",h:"大須商店街＋手羽先娘 大須店",p:"從飯店走路就到。手羽先娘有 14 種口味，可以一支一支外帶邊逛邊吃。",tag:["walk"],meal:"點心"},
+   {t:"16:30",h:"熱田蓬萊軒 松坂屋店",p:"矢場町站 1 分。週六 11:00–20:30 不休息，晚餐人潮多，提早去排。週二公休。",tag:["walk"],must:1,meal:"晚餐"},
+   {t:"18:00",h:"矢場町－榮 逛街",p:"松坂屋、PARCO 一路逛回榮，走路回飯店。",tag:["walk"],must:1}
+  ],note:"明治村和有樂苑這次拿掉了（不在你的地圖上），換成田縣神社和榮的逛街。"},
+ {d:"1/24",w:"日",icon:"bag",title:"大須早餐・熱田神宮・名駅採買・回家",sum:"睡到 9 點，退房後大須早餐、熱田參拜、名古屋站吃和買，再回飯店拿行李去機場。",
+  items:[
+   {t:"09:00",h:"起床、整理行李",p:"",tag:["walk"]},
+   {t:"10:00",h:"退房、行李寄放飯店",p:"退房期限 11:00。",tag:["walk"]},
+   {t:"10:15",h:"コンパル 大須本店",p:"早餐時段到 11:00，招牌炸蝦三明治。從飯店走路約 15 分。",tag:["walk"],must:1,meal:"早餐"},
+   {t:"11:30",h:"上前津 → 神宮西（地鐵名城線）",p:"約 10 分。",tag:["metro"]},
+   {t:"11:45",h:"熱田神宮",p:"慢慢參拜。",tag:["walk"],must:1},
+   {t:"12:45",h:"名鐵 神宮前 → 名鐵名古屋",p:"約 6 分。",tag:["train"]},
+   {t:"13:00",h:"海老どて食堂 エスカ店",p:"名古屋站地下街 ESCA，35cm 特大炸蝦。",tag:["walk"],must:1,meal:"午餐"},
+   {t:"14:00",h:"名鐵百貨店 本店",p:"最後採買伴手禮，逛到 15:30。",tag:["walk"],must:1},
+   {t:"15:30",h:"地鐵回矢場町、拿行李",p:"秤重：每人托運 20kg。",tag:["metro"]},
+   {t:"16:10",h:"矢場町 → 金山 → 名鐵 → 中部國際機場",p:"約 40–45 分。",tag:["metro","train"]},
+   {t:"17:00",h:"T2 報到＋機場晚餐",p:"報到後在機場吃，或買天むす帶著。",tag:["walk"],meal:"晚餐"},
+   {t:"19:40",h:"IT207 起飛 → 22:15 桃園",p:"再見名古屋喵！",tag:["plane"]}
+  ],note:"採買時間比較短（約 1.5 小時）。想多買的話，可以退房時直接帶行李到名古屋站寄物櫃，買完從名鐵名古屋直接去機場，不用回飯店。"}
+];
+
+/* ---------- render days ---------- */
+var tabs=document.getElementById("tabs"), panel=document.getElementById("panel");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+DAYS.forEach(function(day,i){
+  var b=document.createElement("button");
+  b.className="tab"; b.setAttribute("role","tab"); b.id="tab"+i;
+  b.setAttribute("aria-controls","panel");
+  b.innerHTML=ICON[day.icon]+"<b>"+day.d+"</b><small>Day "+(i+1)+"・週"+day.w+"</small>";
+  b.addEventListener("click",function(){show(i,true)});
+  tabs.appendChild(b);
+});
+tabs.addEventListener("keydown",function(e){
+  var cur=load("np-day",0);
+  if(e.key==="ArrowRight"){show(Math.min(cur+1,DAYS.length-1),true);document.getElementById("tab"+load("np-day",0)).focus()}
+  if(e.key==="ArrowLeft"){show(Math.max(cur-1,0),true);document.getElementById("tab"+load("np-day",0)).focus()}
+});
+function show(i,anim){
+  var day=DAYS[i];
+  [].forEach.call(tabs.children,function(t,j){t.setAttribute("aria-selected",j===i?"true":"false");t.tabIndex=j===i?0:-1});
+  panel.setAttribute("aria-labelledby","tab"+i);
+  var html='<div class="card"><div class="dayhead"><div class="ill a-bob">'+ICON[day.icon]+'</div><div><h3>Day '+(i+1)+'・'+esc(day.title)+'</h3><p>'+day.d+'（'+day.w+'）'+esc(day.sum)+'</p></div></div>';
+  html+='<ol class="timeline">';
+  day.items.forEach(function(it){
+    var tags=it.tag.map(function(k){return '<span class="tag '+k+'">'+TAG[k]+'</span>'}).join("");
+    html+='<li'+(it.must?' class="must"':(it.meal?' class="has-meal"':''))+'><div class="ti"><div class="top"><time>'+it.t+'</time>'+tags+(it.meal?'<span class="meal">'+it.meal+'</span>':'')+(it.must?'<span class="mustb">必去</span>':'')+'</div><h4>'+esc(it.h)+'</h4><p>'+esc(it.p)+'</p></div></li>';
+  });
+  html+='</ol>'+(day.note?'<p class="daynote">✦ '+esc(day.note)+'</p>':'')+'</div>';
+  panel.innerHTML=html;
+  if(anim){panel.classList.remove("bounce");void panel.offsetWidth;panel.classList.add("bounce")}
+  var t=document.getElementById("tab"+i);
+  if(t&&t.scrollIntoView&&anim){try{t.scrollIntoView({block:"nearest",inline:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}catch(e){}}
+  save("np-day",i);
+}
+show(Math.min(load("np-day",0),DAYS.length-1),false);
+
+/* ---------- checklist ---------- */
+var TODO=[
+ ["【預訂】白川鄉高速巴士（1/20 去回）","全車指定座，乘車日前一個月開賣，約 12/20 起；冬天常提早客滿"],
+ ["【預訂】なばなの里入村券（1/21）","便利商店預購 3,000 日圓（現場 3,200），含 1,000 日圓金券"],
+ ["【確認】長島巴士回程末班","なばなの里發往名鐵巴士中心，平日有 19:15 這班"],
+ ["【訂位】あうん屋 常滑北店（1/19 17:00）","Hot Pepper 可線上訂；先確認營業時間，告知有行李箱"],
+ ["【訂位】馬喰一代 名古屋WEST（1/20 17:45）","飛驒牛燒肉，名古屋站步行 5 分"],
+ ["【訂位】Arancia（1/22 11:00）","Hot Pepper 線上訂，11:05 沒到會被取消"],
+ ["【訂位】炭燒うな富士 白壁別邸（1/22 17:00）","一休或 KKday（中文）線上訂"],
+ ["【排隊】熱田蓬萊軒 松坂屋店（1/23）","週六人多，16:30 先去排；週二公休"],
+ ["【長島】毛巾、換洗衣物","湯あみの島泡湯用"],
+ ["【白川鄉】確認巴士回程時刻與雪況","大雪可能停駛，備案是跟 1/22 對調"],
+ ["【犬山】犬山城早上去","9:00 開、16:30 停止入場，週六中午後最擠"],
+ ["【名古屋城】本丸御殿 16:00 前入場","天守閣目前不開放"],
+ ["【早餐】KAKO 柳橋店週四公休","排在 1/22（五）9:45，出發前確認早餐時段到幾點"],
+ ["【確認】飯店早餐時間","1/19、1/20、1/23 要早起，其他天 9:00 起床"],
+ ["確認飯店寄放行李（1/24 退房後到 15:00）","Hotel Forza Nagoya Sakae"],
+ ["填寫 Visit Japan Web","入境、海關 QR code"],
+ ["換日幣＋準備交通 IC 卡","手機 Suica / manaca 或實體卡"],
+ ["網卡或 eSIM（2 人份）",""],
+ ["旅遊平安險＋不便險","含航班延誤、行李遺失"],
+ ["防寒：手套、毛帽、發熱衣、暖暖包","白川鄉在雪地，なばなの里晚上很冷"],
+ ["行動電源放手提行李",""],
+ ["存好電子行程確認單畫面","報到時出示即可"],
+ ["回程前秤行李（每人 20kg）","1/24 15:30 回飯店整理"]
+];
+var done=load("np-todo",{}), list=document.getElementById("checks");
+TODO.forEach(function(t,i){
+  var li=document.createElement("li");
+  li.innerHTML='<label><input type="checkbox" data-i="'+i+'"'+(done[t[0]]?" checked":"")+'><span>'+esc(t[0])+(t[1]?'<small>'+esc(t[1])+'</small>':'')+'</span></label>';
+  list.appendChild(li);
+});
+function prog(){
+  var n=TODO.filter(function(t){return done[t[0]]}).length;
+  document.getElementById("bar").style.width=(n/TODO.length*100)+"%";
+  document.getElementById("bar").parentNode.classList.toggle("zero",n===0);
+  document.getElementById("progtext").textContent="完成 "+n+" / "+TODO.length+(n===TODO.length?"・準備好出發囉！":"");
+}
+list.addEventListener("change",function(e){var i=e.target.getAttribute("data-i");if(i===null)return;done[TODO[i][0]]=e.target.checked;save("np-todo",done);prog()});
+prog();
+
+/* ---------- editable hotel ---------- */
+[].forEach.call(document.querySelectorAll("[contenteditable][data-key]"),function(el){
+  var k="np-"+el.getAttribute("data-key"), v=load(k,null);
+  if(v)el.textContent=v;
+  el.addEventListener("blur",function(){save(k,el.textContent.trim())});
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();el.blur()}});
+});
+</script>
+</body>
+</html>
